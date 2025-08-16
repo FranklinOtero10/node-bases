@@ -7,13 +7,21 @@ const { getAge, getUUID } = require('./plugins');
 //const {getUserById} = require('./js-foundation/04-arrow');
 //require('./js-foundation/05-factory');
 //const { buildMakePerson } = require('./js-foundation/05-factory');
+//const getPokemonById = require('./js-foundation/06-promises');
+const {buildLogger} = require('./plugins');
 
-const getPokemonById = require('./js-foundation/06-promises');
+const logger = buildLogger('app.js');
 
-getPokemonById(4)
-    .then( (pokemon ) => console.log({ pokemon }) )
-    .catch( ( err ) => console.log(err))
-    .finally( () => console.log('Finalmente') );
+logger.log('Hola mundo');
+logger.error('Esto es algo malo :(')
+
+
+
+
+// getPokemonById(4)
+//     .then( (pokemon ) => console.log({ pokemon }) )
+//     .catch( ( err ) => console.log(err))
+//     .finally( () => console.log('Finalmente') );
 
 
 
