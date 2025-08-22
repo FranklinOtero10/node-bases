@@ -4,9 +4,19 @@ const {getAge} = require('../plugins/get-age.plugin'); */
 
 //const { getAge, getUUID } = require('../plugins');
 
-const buildMakePerson = ( {getUUID, getAge} ) => {
+interface BuildMakePersonOptions {
+    getUUID: () => string;
+    getAge: (birthdate: string) => number;
+}
 
-    return ({ name, birthdate }) => {
+interface PersonOptions {
+    name: string;
+    birthdate: string;
+}
+
+export const buildMakePerson = ( {getUUID, getAge}: BuildMakePersonOptions ) => {
+
+    return ({ name, birthdate }: PersonOptions) => {
 
         return {
             id: getUUID(),
@@ -22,11 +32,6 @@ const buildMakePerson = ( {getUUID, getAge} ) => {
 const john = buildPerson( obj );
 
 console.log( john ); */
-
-module.exports = {
-    buildMakePerson,
-}
-
 
 
 //?Factory functions funcion q crea una funcion

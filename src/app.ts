@@ -1,4 +1,6 @@
-const { getAge, getUUID } = require('./plugins');
+//const { getAge, getUUID } = require('./plugins');
+
+import { buildLogger } from "./plugins/logger.plugin";
 
 //const templateExports = require('./js-foundation/01-template');
 //const {emailTemplate} = require('./js-foundation/01-template');
@@ -8,15 +10,14 @@ const { getAge, getUUID } = require('./plugins');
 //require('./js-foundation/05-factory');
 //const { buildMakePerson } = require('./js-foundation/05-factory');
 //const getPokemonById = require('./js-foundation/06-promises');
-const {buildLogger} = require('./plugins');
+/* const {buildLogger} = require('./plugins');
+ */
+
 
 const logger = buildLogger('app.js');
 
 logger.log('Hola mundo');
 logger.error('Esto es algo malo :(')
-
-
-
 
 // getPokemonById(4)
 //     .then( (pokemon ) => console.log({ pokemon }) )
